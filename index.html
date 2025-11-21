@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitsMath for Welders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        body { font-family: 'Roboto', sans-serif; background-color: #f3f4f6; }
+        .industrial-bg { background: linear-gradient(135deg, #374151 0%, #1e3a8a 100%); }
+        .accent-orange { background-color: #ff6b35; color: white; }
+        .accent-orange:hover { background-color: #e55a2b; }
+        .big-btn { font-size: 1.5rem; padding: 1rem 2rem; }
+        .nav-btn { font-size: 1.25rem; padding: 0.75rem 1.5rem; }
+        .mobile-friendly { min-height: 100vh; padding: 1rem; }
+        .diagram { width: 100%; height: 200px; background-color: #d1d5db; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #6b7280; font-weight: bold; }
+    </style>
+</head>
+<body class="text-gray-900">
+    <!-- Navigation -->
+    <nav class="industrial-bg text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">BitsMath</h1>
+            <div class="space-x-4 hidden md:flex">
+                <button class="nav-btn accent-orange rounded" onclick="showPage('home')">Home</button>
+                <button class="nav-btn accent-orange rounded" onclick="showPage('lesson')">Start Lesson</button>
+                <button class="nav-btn accent-orange rounded" onclick="showPage('practice')">Practice</button>
+                <button class="nav-btn accent-orange rounded" onclick="showPage('progress')">Your Progress</button>
+                <button class="nav-btn accent-orange rounded" onclick="showPage('login')">Account</button>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden nav-btn accent-orange rounded" onclick="toggleMobileMenu()">Menu</button>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2">
+            <button class="block w-full nav-btn accent-orange rounded" onclick="showPage('home')">Home</button>
+            <button class="block w-full nav-btn accent-orange rounded" onclick="showPage('lesson')">Start Lesson</button>
+            <button class="block w-full nav-btn accent-orange rounded" onclick="showPage('practice')">Practice</button>
+            <button class="block w-full nav-btn accent-orange rounded" onclick="showPage('progress')">Your Progress</button>
+            <button class="block w-full nav-btn accent-orange rounded" onclick="showPage('login')">Account</button>
+        </div>
+    </nav>
+
+    <!-- Pages Container -->
+    <div class="container mx-auto mobile-friendly">
+
+        <!-- Homepage -->
+        <div id="home" class="page active">
+            <div class="text-center py-8">
+                <h2 class="text-4xl font-bold mb-4">Improve Your Welding Math Skills</h2>
+                <p class="text-xl mb-8">Learn the math needed for angles, measurements, cuts, and welding layouts.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button class="big-btn accent-orange rounded shadow-lg" onclick="showPage('lesson')">Start Lesson</button>
+                    <button class="big-btn accent-orange rounded shadow-lg" onclick="showPage('practice')">Practice Problems</button>
+                    <button class="big-btn accent-orange rounded shadow-lg" onclick="showPage('progress')">Your Progress</button>
+                    <button class="big-btn accent-orange rounded shadow-lg" onclick="showPage('basics')">Welding Math Basics</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welding Math Basics -->
+        <div id="basics" class="page hidden">
+            <div class="py-8">
+                <h2 class="text-3xl font-bold mb-4">Welding Math Basics</h2>
+                <p class="text-lg mb-4">Quick tips on angles, measurements, and cuts.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Angles: Use degrees for pipe bends.</li>
+                    <li>Measurements: Work in inches, fractions, and decimals.</li>
+                    <li>Cuts: Calculate length and thickness for clean welds.</li>
+                </ul>
+                <button class="mt-4 big-btn accent-orange rounded shadow-lg" onclick="showPage('home')">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Lesson Page -->
+        <div id="lesson" class="page hidden">
+            <div class="py-8">
+                <h2 class="text-3xl font-bold mb-4">Lesson: Pipe Angles</h2>
+                <div class="bg-white p-6 rounded shadow-lg mb-4">
+                    <p class="text-lg mb-4">What is the angle needed to bend a pipe from 90 degrees to 45 degrees?</p>
+                    <div class="diagram mb-4">
+                        <svg width="150" height="100" viewBox="0 0 150 100">
+                            <line x1="20" y1="50" x2="130" y2="50" stroke="#374151" stroke-width="4"/>
+                            <line x1="75" y1="20" x2="75" y2="80" stroke="#ff6b35" stroke-width="4"/>
+                            <text x="75" y="15" text-anchor="middle" fill="#000">45°</text>
+                        </svg>
+                    </div>
+                    <input type="number" id="angle-answer" placeholder="Enter angle in degrees" class="w-full p-4 text-xl border rounded mb-4">
+                    <button class="big-btn accent-orange rounded shadow-lg mr-4" onclick="checkAnswer('angle')">Check Answer</button>
+                    <button class="big-btn bg-gray-500 text-white rounded shadow-lg" onclick="nextQuestion()">Next</button>
+                </div>
+                <div id="feedback" class="hidden bg-green-100 p-4 rounded mb-4">
+                    <p id="feedback-text"></p>
+                </div>
+                <button class="big-btn bg-gray-500 text-white rounded shadow-lg" onclick="showPage('home')">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Practice Module -->
+        <div id="practice" class="page hidden">
+            <div class="py-8">
+                <h2 class="text-3xl font-bold mb-4">Practice Problems</h2>
+                <div class="mb-4">
+                    <label class="block text-lg mb-2">Difficulty:</label>
+                    <select id="difficulty" class="p-2 border rounded">
+                        <option>Easy</option>
+                        <option>Medium</option>
+                        <option>Hard</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-lg mb-2">Mode:</label>
+                    <select id="mode" class="p-2 border rounded">
+                        <option>Standard</option>
+                        <option>Time-Based</option>
+                    </select>
+                </div>
+                <div class="bg-white p-6 rounded shadow-lg mb-4">
+                    <p class="text-lg mb-4">Calculate the thickness for a 2-inch pipe weld. (Answer in inches)</p>
+                    <div class="diagram mb-4">
+                        <svg width="150" height="100" viewBox="0 0 150 100">
+                            <circle cx="75" cy="50" r="30" fill="none" stroke="#374151" stroke-width="4"/>
+                            <line x1="45" y1="50" x2="105" y2="50" stroke="#ff6b35" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="practice-answer" placeholder="e.g., 0.25" class="w-full p-4 text-xl border rounded mb-4">
+                    <button class="big-btn accent-orange rounded shadow-lg mr-4" onclick="checkPracticeAnswer()">Check Answer</button>
+                    <button class="big-btn bg-gray-500 text-white rounded shadow-lg" onclick="generateNewProblem()">New Problem</button>
+                </div>
+                <div id="practice-feedback" class="hidden bg-green-100 p-4 rounded mb-4">
+                    <p id="practice-feedback-text"></p>
+                </div>
+                <button class="big-btn bg-gray-500 text-white rounded shadow-lg" onclick="showPage('home')">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Progress Page -->
+        <div id="progress" class="page hidden">
+            <div class="py-8">
+                <h2 class="text-3xl font-bold mb-4">Your Progress</h2>
+                <div class="bg-white p-6 rounded shadow-lg mb-4">
+                    <p class="text-lg mb-2">Overall Progress</p>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mb-4">
+                        <div class="bg-orange-500 h-4 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <p>75% Complete</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white p-4 rounded shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">Completed Lessons</h3>
+                        <ul class="list-disc list-inside">
+                            <li>Pipe Angles</li>
+                            <li>Metal Thickness</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">Accuracy</h3>
+                        <p>85% on Angles</p>
+                        <p>90% on Measurements</p>
+                    </div>
+                </div>
+                <p class="text-lg text-center">Great job—keep practicing!</p>
+                <button class="mt-4 big-btn bg-gray-500 text-white rounded shadow-lg" onclick="showPage('home')">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Account / Login -->
+        <div id="login" class="page hidden">
+            <div class="py-8 max-w-md mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-center">Account</h2>
+                <form class="bg-white p-6 rounded shadow-lg">
+                    <div class="mb-4">
+                        <label class="block text-lg mb-2">Username</label>
+                        <input type="text" class="w-full p-3 border rounded">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-lg mb-2">Password</label>
+                        <input type="password" class="w-full p-3 border rounded">
+                    </div>
+                    <button type="submit" class="big-btn accent-orange rounded shadow-lg w-full mb-4">Login</button>
+                    <button type="button" class="big-btn bg-gray-500 text-white rounded shadow-lg w-full" onclick="continueAsGuest()">Continue as Guest</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            document.getElementById('mobile-menu').classList.add('hidden'); // Close mobile menu
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function checkAnswer(type) {
+            const feedback = document.getElementById('feedback');
+            const text = document.getElementById('feedback-text');
+            const answer = document.getElementById('angle-answer').value;
+            if (answer == '45') {
+                text.textContent = 'Correct! The angle is 45 degrees.';
+                feedback.classList.remove('bg-red-100');
+                feedback.classList.add('bg-green-100');
+            } else {
+                text.textContent = 'Incorrect. Try again. Hint: Subtract from 90.';
+                feedback.classList.remove('bg-green-100');
+                feedback.classList.add('bg-red-100');
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            // Simulate next question
+            alert('Next question loaded!');
+        }
+
+        function checkPracticeAnswer() {
+            const feedback = document.getElementById('practice-feedback');
+            const text = document.getElementById('practice-feedback-text');
+            const answer = document.getElementById('practice-answer').value;
+            if (answer == '0.25') {
+                text.textContent = 'Correct! Thickness is 0.25 inches.';
+                feedback.classList.remove('bg-red-100');
+                feedback.classList.add('bg-green-100');
+            } else {
+                text.textContent = 'Incorrect. Standard thickness is 0.25 inches.';
+                feedback.classList.remove('bg-green-100');
+                feedback.classList.add('bg-red-100');
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        function generateNewProblem() {
+            // Simulate new problem
+            alert('New problem generated!');
+        }
+
+        function continueAsGuest() {
+            alert('Continuing as guest...');
+            showPage('home');
+        }
+    </script>
+</body>
+</html>
